@@ -1,0 +1,9 @@
+contracts/
+app/node_modules/
+app/test/
+.env
+.env.*
+**/.env
+**/.env.*
+.git/
+*.log

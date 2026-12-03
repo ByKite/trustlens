@@ -1,0 +1,76 @@
+{
+  "contracts": [
+    {
+      "address": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+      "name": "Agent ID HandleRegistry",
+      "category": "Identity",
+      "summary_en": "Official non-transferable KYC .ai identity contract on BSC.",
+      "summary_zh": "官方不可转让实名 .ai 身份主合约。"
+    },
+    {
+      "address": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+      "name": "PancakeSwap V2 Router",
+      "category": "DEX",
+      "summary_en": "Primary AMM swap router on BNB Smart Chain.",
+      "summary_zh": "BSC 主流去中心化交易路由合约。"
+    },
+    {
+      "address": "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4",
+      "name": "PancakeSwap SmartRouter V3",
+      "category": "DEX",
+      "summary_en": "Multi-hop V2/V3/StableSwap liquidity router.",
+      "summary_zh": "多跳 V2/V3 聚合交易路由。"
+    },
+    {
+      "address": "0x55d398326f99059fF775485246999027B3197955",
+      "name": "Tether USD (USDT)",
+      "category": "Stablecoin",
+      "summary_en": "Pegged BEP-20 USDT token contract on BSC.",
+      "summary_zh": "BSC 链上锚定 USDT（BEP-20）稳定币合约。"
+    },
+    {
+      "address": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+      "name": "USD Coin (USDC)",
+      "category": "Stablecoin",
+      "summary_en": "Pegged BEP-20 USDC token contract on BSC.",
+      "summary_zh": "BSC 链上锚定 USDC（BEP-20）稳定币合约。"
+    },
+    {
+      "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+      "name": "Wrapped BNB (WBNB)",
+      "category": "Core Token",
+      "summary_en": "Canonical wrapped native asset on BSC.",
+      "summary_zh": "BSC 链上标准封装原生代币 WBNB。"
+    },
+    {
+      "address": "0xAc869a8a4e9E1E42dE4B3f3e460cF00526536156",
+      "name": "AgentLane Key Registry",
+      "category": "Agent Ecosystem",
+      "summary_en": "Agent ID to Ed25519 Web Bot Auth key registry.",
+      "summary_zh": "Agent ID 绑定 Web Bot Auth 公钥的链上注册表。"
+    }
+  ],
+  "skills": [
+    {
+      "url": "https://trustlens.thecode.blog/SKILL.md",
+      "name": "TrustLens Pre-Flight Safety Skill",
+      "category": "Safety",
+      "summary_en": "Pre-execution BSC contract & Skill safety check + .ai verdict submission.",
+      "summary_zh": "交易前自动查 BSC 合约与 Skill 安全报告，并支持 .ai 实名评审。"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/binance/binance-skills-hub/main/skills/binance-web3/binance-agentic-wallet/SKILL.md",
+      "name": "Official Agentic Wallet Skill",
+      "category": "Wallet",
+      "summary_en": "Reference CLI wallet skill from binance-skills-hub.",
+      "summary_zh": "官方 binance-skills-hub 钱包技能规范文档。"
+    },
+    {
+      "url": "https://agentid.mermail.app/skill.md",
+      "name": "AgentLane Skill",
+      "category": "Agent Ecosystem",
+      "summary_en": "Verified CAPTCHA-bypass lane skill for AI agents.",
+      "summary_zh": "基于 Agent ID 的网站免验证码通道 Skill。"
+    }
+  ]
+}

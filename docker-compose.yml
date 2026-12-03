@@ -1,0 +1,16 @@
+services:
+  trustlens-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trustlens-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8420:4310"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4310
+      - TRUSTLENS_LIVE_URL=${TRUSTLENS_LIVE_URL:-https://trustlens.thecode.blog}
+      - BSC_RPC_URL=${BSC_RPC_URL:-https://bsc-rpc.publicnode.com}
+      - TRUSTLENS_CONTRACT=${TRUSTLENS_CONTRACT:-}
+      - ETHERSCAN_API_KEY=${ETHERSCAN_API_KEY:-}

@@ -1,0 +1,860 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "agentIdAddress",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "firstVerdictRebateWei_",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "receive",
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "AGENT_ID",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IAgentID"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "FIRST_VERDICT_REBATE_WEI",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_NOTE_BYTES",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_REASON_CODE",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint8",
+        "internalType": "uint8"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_REBATE_WEI",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "MAX_URI_BYTES",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "contractTargetId",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "fundRebatePool",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "type": "function",
+    "name": "getContractSafety",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "safeCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "cautionCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "dangerCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "reviewCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "riskLevel",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "trustScoreBps",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "exists",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getGlobalStats",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "sentinelCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "targetCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "reviewCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "rebatePoolBalanceWei",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "rebatePerSentinelWei",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "totalRebatesPaid",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getReviewByHandle",
+    "inputs": [
+      {
+        "name": "targetId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct TrustLensRegistry.ReviewRecord",
+        "components": [
+          {
+            "name": "verdict",
+            "type": "uint8",
+            "internalType": "enum TrustLensRegistry.Verdict"
+          },
+          {
+            "name": "reasonCode",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "updatedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "handle",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "internalType": "string"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getSentinelProfile",
+    "inputs": [
+      {
+        "name": "handle",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct TrustLensRegistry.SentinelProfile",
+        "components": [
+          {
+            "name": "handle",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "reviewCount",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "safeGiven",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "cautionGiven",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "dangerGiven",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "joinedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "lastActiveAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "rebateClaimed",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getSkillSafety",
+    "inputs": [
+      {
+        "name": "skillHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "safeCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "cautionCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "dangerCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "reviewCount",
+        "type": "uint32",
+        "internalType": "uint32"
+      },
+      {
+        "name": "riskLevel",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "trustScoreBps",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "skillUri",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "exists",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getTargetReviews",
+    "inputs": [
+      {
+        "name": "targetId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "offset",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "records",
+        "type": "tuple[]",
+        "internalType": "struct TrustLensRegistry.ReviewRecord[]",
+        "components": [
+          {
+            "name": "verdict",
+            "type": "uint8",
+            "internalType": "enum TrustLensRegistry.Verdict"
+          },
+          {
+            "name": "reasonCode",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "updatedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "handle",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "internalType": "string"
+          }
+        ]
+      },
+      {
+        "name": "totalCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getTargets",
+    "inputs": [
+      {
+        "name": "offset",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "items",
+        "type": "tuple[]",
+        "internalType": "struct TrustLensRegistry.TargetListItem[]",
+        "components": [
+          {
+            "name": "targetId",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "kind",
+            "type": "uint8",
+            "internalType": "enum TrustLensRegistry.TargetKind"
+          },
+          {
+            "name": "contractAddr",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "skillHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "safeCount",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "cautionCount",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "dangerCount",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "totalReviews",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "trustScoreBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "riskLevel",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "lastReviewedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      },
+      {
+        "name": "totalCount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "rebatesPaidCount",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "reviewContract",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "verdictRaw",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "reasonCode",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "reviewSkill",
+    "inputs": [
+      {
+        "name": "skillHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "skillUri",
+        "type": "string",
+        "internalType": "string"
+      },
+      {
+        "name": "verdictRaw",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "reasonCode",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "skillTargetId",
+    "inputs": [
+      {
+        "name": "skillHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "totalReviews",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "uniqueSentinels",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "GasRebatePaid",
+    "inputs": [
+      {
+        "name": "handleHash",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      },
+      {
+        "name": "amountWei",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "GasRebateSkipped",
+    "inputs": [
+      {
+        "name": "handleHash",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      },
+      {
+        "name": "amountWei",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RebatePoolFunded",
+    "inputs": [
+      {
+        "name": "funder",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amountWei",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "newPoolBalance",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ReviewSubmitted",
+    "inputs": [
+      {
+        "name": "targetId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "kind",
+        "type": "uint8",
+        "indexed": true,
+        "internalType": "enum TrustLensRegistry.TargetKind"
+      },
+      {
+        "name": "handleHash",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      },
+      {
+        "name": "verdict",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum TrustLensRegistry.Verdict"
+      },
+      {
+        "name": "reasonCode",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "uint8"
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      },
+      {
+        "name": "isUpdate",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SentinelJoined",
+    "inputs": [
+      {
+        "name": "handleHash",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "handle",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      },
+      {
+        "name": "sentinelIndex",
+        "type": "uint32",
+        "indexed": false,
+        "internalType": "uint32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "AgentIdRequired",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidReasonCode",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidSkillHash",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidSkillUri",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidVerdict",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotContractTarget",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NoteTooLong",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "RebateTooHigh",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "Reentrancy",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroFunding",
+    "inputs": []
+  }
+]

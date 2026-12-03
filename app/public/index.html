@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustLens — Sybil-Proof BSC Contract &amp; Skill Safety Ledger</title>
+  <meta name="description" content="Sybil-proof BSC smart contract and Agent Skill safety intelligence powered by KYC .ai human verdicts and live static inspection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2" />
+          <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="2" />
+          <path d="M11.5 14.2L13.2 15.9L16.8 12.1" stroke="#0A6640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">TrustLens</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Primary">
+        <a class="nav-link" id="nav-bscscan" href="#directory" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="nav_contract">链上合约</span>
+        </a>
+        <a class="nav-link" href="/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+        <span class="chain-pill">
+          <span class="chain-dot" aria-hidden="true"></span>
+          <span>BSC · 56</span>
+        </span>
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="command-header">
+      <div class="command-copy">
+        <h1 class="page-title" data-i18n="hero_title">防女巫链上安全避坑雷达</h1>
+        <p class="page-lead" data-i18n="hero_lead">
+          1 个实名 <code>.ai</code> = 1 票反水军安全评审。输入任意 BSC 合约地址或 Agent Skill 链接，实时查看链上静态体检与真实人类社区共识，同时支持 AI Agent 交互前自动查询避坑。
+        </p>
+      </div>
+
+      <form class="inspect-bar" id="inspect-form" novalidate>
+        <div class="mode-switch" role="tablist" aria-label="Inspection target type">
+          <button type="button" class="mode-btn active" id="mode-contract" role="tab" aria-selected="true" data-i18n="tab_contract">BSC 合约</button>
+          <button type="button" class="mode-btn" id="mode-skill" role="tab" aria-selected="false" data-i18n="tab_skill">Agent Skill</button>
+        </div>
+        <div class="input-row">
+          <input
+            type="text"
+            id="inspect-input"
+            class="inspect-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F"
+            aria-label="BSC contract address or HTTPS SKILL.md URL"
+          />
+          <button type="submit" class="btn btn-primary" id="inspect-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="btn_inspect">立即体检</span>
+          </button>
+        </div>
+        <div class="quick-picks" id="quick-picks" aria-label="Quick examples"></div>
+      </form>
+    </section>
+
+    <section class="stats-strip" aria-label="Live protocol telemetry">
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="stat_sentinels">已验证 .ai 哨兵</span>
+        <strong class="stat-value" id="stat-sentinels">—</strong>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="stat_reviews">链上真实评审</span>
+        <strong class="stat-value" id="stat-reviews">—</strong>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="stat_targets">覆盖合约与 Skill</span>
+        <strong class="stat-value" id="stat-targets">—</strong>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label" data-i18n="stat_rebate">首评 Gas 补贴池</span>
+        <strong class="stat-value" id="stat-rebate">—</strong>
+      </div>
+    </section>
+
+    <section class="bench" id="bench" aria-live="polite">
+      <article class="dossier-pane" id="dossier-pane">
+        <div class="pane-head">
+          <div>
+            <h2 class="pane-title" id="dossier-title" data-i18n="dossier_loading">正在读取链上实时数据…</h2>
+            <div class="target-meta" id="dossier-meta"></div>
+          </div>
+          <div class="status-badge badge-neutral" id="dossier-risk-badge">—</div>
+        </div>
+
+        <div class="error-banner hidden" id="dossier-error" role="alert"></div>
+
+        <div class="consensus-block" id="consensus-block">
+          <div class="consensus-top">
+            <span class="block-label" data-i18n="section_community">.ai 真实人类社区共识</span>
+            <span class="trust-score-text" id="trust-score-text">—</span>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div class="meter-seg seg-safe" id="meter-safe" style="width: 0%"></div>
+            <div class="meter-seg seg-caution" id="meter-caution" style="width: 0%"></div>
+            <div class="meter-seg seg-danger" id="meter-danger" style="width: 0%"></div>
+          </div>
+          <div class="tally-row">
+            <span class="tally-item tally-safe"><span data-i18n="verdict_safe">安全</span> <strong id="count-safe">0</strong></span>
+            <span class="tally-item tally-caution"><span data-i18n="verdict_caution">谨慎</span> <strong id="count-caution">0</strong></span>
+            <span class="tally-item tally-danger"><span data-i18n="verdict_danger">高危避坑</span> <strong id="count-danger">0</strong></span>
+            <span class="tally-item tally-total"><span data-i18n="verdict_total">总票数</span> <strong id="count-total">0</strong></span>
+          </div>
+          <p class="url-bound-note hidden" id="skill-url-note"></p>
+        </div>
+
+        <div class="auto-block">
+          <div class="consensus-top">
+            <span class="block-label" data-i18n="section_auto">链上自动静态体检</span>
+            <span class="auto-chip" id="auto-level-chip">—</span>
+          </div>
+          <dl class="facts-grid" id="facts-grid"></dl>
+          <ul class="signals-list" id="signals-list"></ul>
+        </div>
+
+        <div class="reviews-block">
+          <div class="consensus-top">
+            <span class="block-label" data-i18n="section_reviews">实名 .ai 评审记录</span>
+            <span class="privacy-note" data-i18n="privacy_note">按首次评审倒序 · 仅展示 .ai 句柄，不提供反查</span>
+          </div>
+          <div class="reviews-list" id="reviews-list"></div>
+        </div>
+      </article>
+
+      <aside class="verdict-pane" id="verdict-pane">
+        <div class="pane-head compact">
+          <h2 class="pane-title" data-i18n="submit_title">提交你的 .ai 安全评审</h2>
+          <span class="ownerless-tag" data-i18n="ownerless_tag">0 管理员权限 · 1 ID 1 票</span>
+        </div>
+
+        <p class="verdict-intro" id="rebate-banner" data-i18n="submit_intro">
+          持有币安实名 Agent ID（.ai）即可上链投票，同一目标随时可改票但不重复计数，零转账金额、无代币授权（仅需少量 Gas）。
+        </p>
+
+        <div class="field-group">
+          <span class="field-label" data-i18n="field_verdict">安全结论</span>
+          <div class="verdict-selector" role="radiogroup" aria-label="Safety verdict">
+            <button type="button" class="v-opt" data-verdict="1">
+              <span class="v-dot dot-safe"></span>
+              <span data-i18n="verdict_safe">安全</span>
+            </button>
+            <button type="button" class="v-opt" data-verdict="2">
+              <span class="v-dot dot-caution"></span>
+              <span data-i18n="verdict_caution">谨慎</span>
+            </button>
+            <button type="button" class="v-opt" data-verdict="3">
+              <span class="v-dot dot-danger"></span>
+              <span data-i18n="verdict_danger">高危避坑</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reason-select" data-i18n="field_reason">核心依据</label>
+          <select id="reason-select" class="select-input"></select>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label class="field-label" for="note-input" data-i18n="field_note">简短说明（可选，直接上链）</label>
+            <span class="char-count" id="note-bytes">0 / 280 B</span>
+          </div>
+          <textarea
+            id="note-input"
+            class="note-input"
+            rows="2"
+            maxlength="240"
+            placeholder="例如：BscScan 已验证源码，无增发与隐藏税率权限"
+          ></textarea>
+        </div>
+
+        <div class="exec-tabs" role="tablist" aria-label="Execution method">
+          <button type="button" class="exec-tab active" id="exec-tab-baw" role="tab" aria-selected="true" data-i18n="exec_baw">Agentic Wallet (CLI / Agent)</button>
+          <button type="button" class="exec-tab" id="exec-tab-wallet" role="tab" aria-selected="false" data-i18n="exec_wallet">浏览器 EVM 钱包</button>
+        </div>
+
+        <div class="exec-panel" id="panel-baw">
+          <div class="field-group tight">
+            <label class="field-label" for="from-addr-input" data-i18n="field_from_addr">你的 Agentic Wallet BSC 地址（可选，用于直接填入命令）</label>
+            <input
+              type="text"
+              id="from-addr-input"
+              class="mono-input"
+              placeholder="0x..."
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="cmd-block">
+            <div class="cmd-head">
+              <span data-i18n="cmd_preview_label">第 1 步：安全预览交易（必填）</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-preview" data-i18n="btn_copy">复制</button>
+            </div>
+            <pre class="code-box" id="cmd-preview">—</pre>
+          </div>
+
+          <div class="cmd-block">
+            <div class="cmd-head">
+              <span data-i18n="cmd_execute_label">第 2 步：核对预览无误后执行</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-execute" disabled data-i18n="btn_copy">复制</button>
+            </div>
+            <pre class="code-box" id="cmd-execute">—</pre>
+          </div>
+
+          <div class="cmd-block">
+            <div class="cmd-head">
+              <span data-i18n="cmd_agent_label">或直接发给 OpenClaw / Claude Code</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-agent" data-i18n="btn_copy">复制</button>
+            </div>
+            <pre class="code-box wrap" id="cmd-agent">—</pre>
+          </div>
+        </div>
+
+        <div class="exec-panel hidden" id="panel-wallet">
+          <p class="wallet-hint" data-i18n="wallet_hint">
+            适用于在浏览器钱包中持有 .ai 的用户。提交前会先在链上校验当前钱包是否持有实名 Agent ID，避免无效 Gas 消耗。
+          </p>
+          <div class="tx-summary-box hidden" id="wallet-tx-summary"></div>
+          <button type="button" class="btn btn-primary full-width" id="btn-wallet-submit" disabled data-i18n="btn_wallet_submit">
+            连接钱包并上链提交评审
+          </button>
+          <div class="wallet-status hidden" id="wallet-status"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="directory-section" id="directory">
+      <div class="dir-head">
+        <h2 class="section-title" data-i18n="dir_title">热门合约与 Skill 安全台账</h2>
+        <div class="dir-tabs" role="tablist">
+          <button type="button" class="dir-tab active" id="dir-tab-contracts" role="tab" aria-selected="true" data-i18n="dir_contracts">BSC 合约</button>
+          <button type="button" class="dir-tab" id="dir-tab-skills" role="tab" aria-selected="false" data-i18n="dir_skills">Agent Skills</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th data-i18n="col_target">对象</th>
+              <th data-i18n="col_category">分类</th>
+              <th data-i18n="col_verdicts">安全 / 谨慎 / 高危</th>
+              <th data-i18n="col_status">社区状态</th>
+              <th class="col-action"></th>
+            </tr>
+          </thead>
+          <tbody id="directory-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="agent-strip">
+      <div class="agent-strip-copy">
+        <h2 class="section-title" data-i18n="agent_title">让 AI Agent 在每次交易前自动避坑</h2>
+        <p class="agent-desc" data-i18n="agent_desc">
+          将 TrustLens SKILL.md 接入 OpenClaw、Claude Code 或任何兼容 Agentic Wallet 的客户端，AI 在调用陌生 BSC 合约前自动读取链上真实 .ai 人类社区评分与静态风险标记。
+        </p>
+      </div>
+      <div class="agent-strip-actions">
+        <a class="btn btn-secondary" href="/SKILL.md" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_skill">查看 SKILL.md</a>
+        <a class="btn btn-secondary" href="/abi/TrustLensRegistry.json" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_abi">导出合约 ABI</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>TrustLens · BNB Smart Chain (56)</span>
+        <span class="sep">·</span>
+        <span id="footer-contract">Contract: Pending</span>
+        <span class="sep">·</span>
+        <span data-i18n="footer_ownerless">无管理员权限 · 源码开源可验证</span>
+      </div>
+      <p class="footer-disclaimer" data-i18n="footer_disclaimer">
+        风险提示：社区评审与静态扫描结果仅供安全参考，不构成任何投资或交易建议。链上交互前请务必独立核对交易参数。
+      </p>
+    </div>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
