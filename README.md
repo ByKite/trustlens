@@ -2,7 +2,7 @@
 
 Sybil-proof BSC smart contract and Agent Skill safety ledger built on Binance Agent ID (`.ai`).
 
-Without a real-human identity gate, contract review sites get flooded by bot wallets within minutes. TrustLens anchors every verdict on BNB Smart Chain (`chainId: 56`) to a non-transferable KYC `.ai` handle via `handleOf(msg.sender)`. Each `.ai` holder gets one updatable verdict (`Safe`, `Caution`, or `Danger`) per contract or Skill, paired with live bytecode, proxy, BscScan source, and `SKILL.md` red-line inspection.
+Without Sybil resistance, contract review sites get flooded by bot wallets within minutes. TrustLens anchors every verdict on BNB Smart Chain (`chainId: 56`) to a non-transferable pseudonymous `.ai` handle via `handleOf(msg.sender)` — storing no personal identity data on-chain and never calling `ownerOfHandle` to look up other wallets. Each `.ai` handle gets one updatable verdict (`Safe`, `Caution`, or `Danger`) per contract or Skill, paired with live bytecode, proxy, BscScan source, and `SKILL.md` red-line inspection.
 
 ## Links
 

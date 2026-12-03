@@ -5,7 +5,7 @@ description: Pre-execution BSC smart contract and Agent Skill safety inspection 
 
 # TrustLens: Sybil-proof BSC contract and Skill safety
 
-TrustLens pairs automated on-chain and static checks with human verdicts on BNB Smart Chain (`chainId: 56`). Every verdict binds to a non-transferable KYC Binance Agent ID (`.ai`) via `handleOf(msg.sender)`. Each `.ai` holder records one updatable verdict per contract or Skill.
+TrustLens pairs automated on-chain and static checks with Sybil-resistant community verdicts on BNB Smart Chain (`chainId: 56`). Every verdict binds to a non-transferable pseudonymous Binance Agent ID (`.ai`) via `handleOf(msg.sender)` — no personal identity data is stored on-chain. Each `.ai` handle records one updatable verdict per contract or Skill.
 
 - Live service: `{{TRUSTLENS_LIVE_URL}}`
 - Pinned Registry contract (BSC mainnet, ownerless and immutable): `0x562da67F4aD49986F2e61Fa8758FCCC9323B34fA`
