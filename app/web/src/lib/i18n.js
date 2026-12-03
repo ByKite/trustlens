@@ -82,22 +82,22 @@ export const I18N = {
     anon_reviewer: "匿名 .ai 评审",
     note_undecodable: "（链上备注非有效 UTF-8）",
     about_image_alt: "TrustLens 光学安全护盾与合约检测示意图",
-    about_eyebrow: "BSC 主网开源安全协议",
+    about_eyebrow: "面向币安钱包 Agent ID 的独立开源项目",
     about_title: "关于 TrustLens",
     about_lead:
-      "当钱包 AI Agent 调用陌生 BSC 合约或安装第三方 SKILL.md 时，纯规则扫描难以发现所有隐蔽后门，普通网页评分也容易被批量脚本刷票。TrustLens 将自动静态体检与基于 .ai Agent ID 的防女巫链上评审结合起来，供用户和钱包 Agent 在签名前核查风险。",
+      "当 Binance Agentic Wallet 开启 Developer Mode 调用陌生 BNB Chain 合约或加载第三方 SKILL.md 时，纯规则扫描难以覆盖所有隐蔽后门，普通网页评分也容易被脚本刷票。TrustLens 为币安钱包 Agent ID 黑客松构建，将自动静态体检与基于 .ai 身份的防女巫链上评审结合起来，供用户和钱包 Agent 在签名前核查风险。",
     about_p1_title: "自动静态体检",
     about_p1_body:
-      "实时检查 BSC 合约字节码、代理结构、BscScan 源码与高危管理权限，同时按安全红线扫描第三方 SKILL.md，排查索要私钥、静默转账和命令注入等风险。",
-    about_p2_title: "匿名防女巫 .ai 评审",
+      "实时检查 BNB Chain 合约字节码、代理结构、BscScan 源码与高危管理权限，并按 Agentic Wallet 安全红线扫描第三方 SKILL.md，排查索要私钥、静默转账和命令注入风险。",
+    about_p2_title: "币安 .ai 匿名防女巫评审",
     about_p2_body:
-      "主网合约通过 handleOf(msg.sender) 核验不可转让的 .ai 身份，限制每个 .ai 对同一目标仅留 1 票可更新判断。网页与接口全程匿名展示，不暴露具体 .ai，也不提供按名称查钱包。",
-    about_p3_title: "直连钱包 Agent",
+      "主网合约直连官方 Agent ID（handleOf），核验不可转让的 .ai 身份，每个 .ai 对同一目标仅留 1 票可更新判断；网页与接口全程匿名，不暴露具体 .ai。",
+    about_p3_title: "原生适配币安钱包与 Agent",
     about_p3_body:
-      "点选结论后即可一键复制带本地校验 calldata 的指令，直接发给你已绑定钱包的 Agent 模拟预览并确认上链；内置 dApp 浏览器也可直连提交，或加载 /SKILL.md 自动巡检。",
+      "EIP-6963 优先识别 Binance Wallet 插件与内置浏览器；Agentic Wallet 可复制本地校验 calldata 指令给钱包 Agent 预览，或用 /SKILL.md 配合 baw 巡检。",
     about_p4_title: "无主合约与 Gas 返还",
     about_p4_body:
-      "合约已开源验证，无管理员、无提资、无暂停权限且不可升级。提交评审转账 0 BNB、零代币授权；前 30 位首次评审由链上公开补贴池自动 15 倍返还 Gas 费。",
+      "主网合约已开源验证，无管理员、无提资、无暂停权限且不可升级。提交评审转账 0 BNB、零代币授权；前 30 位首次评审由链上公开补贴池自动 15 倍返还 Gas 费。",
     about_flow_title: "使用流程",
     about_flow_1: "输入 BSC 合约地址或 Skill 链接",
     about_flow_2: "查看自动扫描结果与匿名 .ai 评审",
@@ -188,22 +188,22 @@ export const I18N = {
     anon_reviewer: "Anonymous .ai Reviewer",
     note_undecodable: "(Non-UTF-8 on-chain note)",
     about_image_alt: "TrustLens optical security lens inspecting smart contract layers",
-    about_eyebrow: "Open-Source BSC Safety Protocol",
+    about_eyebrow: "Independent Project for Binance Wallet Agent ID",
     about_title: "About TrustLens",
     about_lead:
-      "When a wallet Agent calls an unfamiliar BSC contract or installs a third-party SKILL.md, static rules miss hidden traps and ordinary web ratings get farmed by bots. TrustLens pairs automated static inspection with Sybil-resistant .ai verdicts on BNB Smart Chain so humans and Agents can check targets before signing.",
+      "When a Binance Agentic Wallet in Developer Mode calls an unfamiliar BNB Chain contract or loads a third-party SKILL.md, static rules miss hidden traps and web ratings get farmed. Built for the Binance Wallet Agent ID Hackathon, TrustLens pairs static checks with Sybil-resistant .ai verdicts before signing.",
     about_p1_title: "Automated static checks",
     about_p1_body:
-      "Inspects BSC bytecode, proxy slots, verified source code, and privileged admin hooks, and scans third-party SKILL.md files for credential prompts, silent transfers, or command injection.",
-    about_p2_title: "Anonymous Sybil-resistant verdicts",
+      "Inspects BNB Chain bytecode, proxies, BscScan source, and admin hooks, and scans third-party SKILL.md files against Agentic Wallet safety red lines.",
+    about_p2_title: "Anonymous .ai Sybil-resistant verdicts",
     about_p2_body:
-      "The contract checks non-transferable .ai ownership via handleOf(msg.sender), allowing one updatable verdict per .ai handle on each target. The web UI and HTTP API display reviews anonymously and never expose handle-to-wallet lookups.",
-    about_p3_title: "Works with your wallet Agent",
+      "Reads the official Agent ID registry (handleOf) on-chain for one updatable verdict per .ai handle. The web UI and API stay anonymous with zero wallet lookups.",
+    about_p3_title: "Native Binance Wallet & Agent support",
     about_p3_body:
-      "Pick a verdict to copy a locally verified prompt with exact calldata, then paste it into the Agent linked to your wallet to simulate and confirm. Injected dApp browsers can submit directly, and /SKILL.md enables pre-signing checks.",
+      "Detects Binance Wallet via EIP-6963. Agentic Wallet users can copy a locally verified prompt with calldata for their Agent to preview, or attach /SKILL.md for baw.",
     about_p4_title: "Ownerless contract and gas rebate",
     about_p4_body:
-      "The verified mainnet contract has no owner, no pause switch, no admin withdrawal, and no upgrade path. Every review sends 0 BNB with zero token approvals, and the on-chain pool automatically pays a 15x gas rebate to the first 30 reviewers.",
+      "Verified mainnet contract with no owner, pause switch, withdrawal, or upgrade path. Reviews send 0 BNB with zero approvals, and the pool pays a 15x gas rebate to the first 30 reviewers.",
     about_flow_title: "How it works",
     about_flow_1: "Paste a BSC contract address or Skill URL",
     about_flow_2: "Read static checks and anonymous .ai consensus",
