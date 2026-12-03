@@ -222,6 +222,7 @@ export function DossierWorkspace({
   const rebateActive =
     stats &&
     stats.deployed &&
+    Number(stats.rebatesPaidCount || 0) < 30 &&
     Number(stats.rebatePoolBalanceBnb) >= Number(stats.rebatePerSentinelBnb);
 
   const copyText = async (val) => {

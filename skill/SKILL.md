@@ -65,7 +65,7 @@ Inspect these fields:
 
 ## Submit a verified `.ai` verdict on-chain
 
-The user's Binance Agentic Wallet must be connected through `baw`, hold a claimed `.ai` Agent ID on BSC, and have enough BNB for gas (about `0.00001 BNB`). Each `.ai` handle can receive one automatic Gas rebate from the transparent on-chain pool; if the pool is empty or the transfer fails, the review still succeeds and the rebate retries on a subsequent review.
+The user's Binance Agentic Wallet must be connected through `baw`, hold a claimed `.ai` Agent ID on BSC, and keep about `0.0001 BNB` for gas (actual tx uses ~`0.00001–0.00002 BNB` at `0.05 gwei`). Each `.ai` handle receives a one-time automatic `0.0003 BNB` first-review reward from the transparent on-chain pool (covering the first 30+ reviewers while the pool is funded); if the pool is empty or the transfer fails, the review still succeeds and the reward retries on a subsequent review.
 
 ### 1. Read the user's Agentic Wallet BSC address
 
