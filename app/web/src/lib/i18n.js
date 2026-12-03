@@ -2,6 +2,7 @@ export const I18N = {
   zh: {
     nav_ledger: "安全台账",
     nav_skill: "SKILL.md",
+    nav_about: "项目介绍",
     hero_title: "BSC 合约与 Agent Skill 安全体检",
     hero_lead: "自动扫描字节码与权限风险，叠加防女巫 .ai 链上评审。",
     tab_contract: "BSC 合约",
@@ -80,10 +81,34 @@ export const I18N = {
     select_verdict_first: "请先选择结论",
     anon_reviewer: "匿名 .ai 评审",
     note_undecodable: "（链上备注非有效 UTF-8）",
+    about_image_alt: "TrustLens 光学安全护盾与合约检测示意图",
+    about_eyebrow: "BSC 主网开源安全协议",
+    about_title: "关于 TrustLens",
+    about_lead:
+      "当钱包 AI Agent 调用陌生 BSC 合约或安装第三方 SKILL.md 时，纯规则扫描难以发现所有隐蔽后门，普通网页评分也容易被批量脚本刷票。TrustLens 将自动静态体检与基于 .ai Agent ID 的防女巫链上评审结合起来，供用户和钱包 Agent 在签名前核查风险。",
+    about_p1_title: "自动静态体检",
+    about_p1_body:
+      "实时检查 BSC 合约字节码、代理结构、BscScan 源码与高危管理权限，同时按安全红线扫描第三方 SKILL.md，排查索要私钥、静默转账和命令注入等风险。",
+    about_p2_title: "匿名防女巫 .ai 评审",
+    about_p2_body:
+      "主网合约通过 handleOf(msg.sender) 核验不可转让的 .ai 身份，限制每个 .ai 对同一目标仅留 1 票可更新判断。网页与接口全程匿名展示，不暴露具体 .ai，也不提供按名称查钱包。",
+    about_p3_title: "直连钱包 Agent",
+    about_p3_body:
+      "点选结论后即可一键复制带本地校验 calldata 的指令，直接发给你已绑定钱包的 Agent 模拟预览并确认上链；内置 dApp 浏览器也可直连提交，或加载 /SKILL.md 自动巡检。",
+    about_p4_title: "无主合约与 Gas 返还",
+    about_p4_body:
+      "合约已开源验证，无管理员、无提资、无暂停权限且不可升级。提交评审转账 0 BNB、零代币授权；前 30 位首次评审由链上公开补贴池自动 15 倍返还 Gas 费。",
+    about_flow_title: "使用流程",
+    about_flow_1: "输入 BSC 合约地址或 Skill 链接",
+    about_flow_2: "查看自动扫描结果与匿名 .ai 评审",
+    about_flow_3: "签名前给钱包 Agent 核验，或匿名贡献一条判断",
+    about_link_contract: "BscScan 合约",
+    about_cta: "开始安全体检",
   },
   en: {
     nav_ledger: "Ledger",
     nav_skill: "SKILL.md",
+    nav_about: "About",
     hero_title: "Inspect BSC contracts & Agent Skills",
     hero_lead: "Static bytecode & privilege checks paired with Sybil-proof .ai verdicts.",
     tab_contract: "BSC Contract",
@@ -162,5 +187,28 @@ export const I18N = {
     select_verdict_first: "Select a verdict first",
     anon_reviewer: "Anonymous .ai Reviewer",
     note_undecodable: "(Non-UTF-8 on-chain note)",
+    about_image_alt: "TrustLens optical security lens inspecting smart contract layers",
+    about_eyebrow: "Open-Source BSC Safety Protocol",
+    about_title: "About TrustLens",
+    about_lead:
+      "When a wallet Agent calls an unfamiliar BSC contract or installs a third-party SKILL.md, static rules miss hidden traps and ordinary web ratings get farmed by bots. TrustLens pairs automated static inspection with Sybil-resistant .ai verdicts on BNB Smart Chain so humans and Agents can check targets before signing.",
+    about_p1_title: "Automated static checks",
+    about_p1_body:
+      "Inspects BSC bytecode, proxy slots, verified source code, and privileged admin hooks, and scans third-party SKILL.md files for credential prompts, silent transfers, or command injection.",
+    about_p2_title: "Anonymous Sybil-resistant verdicts",
+    about_p2_body:
+      "The contract checks non-transferable .ai ownership via handleOf(msg.sender), allowing one updatable verdict per .ai handle on each target. The web UI and HTTP API display reviews anonymously and never expose handle-to-wallet lookups.",
+    about_p3_title: "Works with your wallet Agent",
+    about_p3_body:
+      "Pick a verdict to copy a locally verified prompt with exact calldata, then paste it into the Agent linked to your wallet to simulate and confirm. Injected dApp browsers can submit directly, and /SKILL.md enables pre-signing checks.",
+    about_p4_title: "Ownerless contract and gas rebate",
+    about_p4_body:
+      "The verified mainnet contract has no owner, no pause switch, no admin withdrawal, and no upgrade path. Every review sends 0 BNB with zero token approvals, and the on-chain pool automatically pays a 15x gas rebate to the first 30 reviewers.",
+    about_flow_title: "How it works",
+    about_flow_1: "Paste a BSC contract address or Skill URL",
+    about_flow_2: "Read static checks and anonymous .ai consensus",
+    about_flow_3: "Verify with your wallet Agent before signing, or submit a verdict",
+    about_link_contract: "BscScan Contract",
+    about_cta: "Start Inspecting",
   },
 };

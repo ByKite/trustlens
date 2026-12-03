@@ -6,6 +6,7 @@ import { ScannerHero } from "@/components/ScannerHero";
 import { DossierWorkspace } from "@/components/DossierWorkspace";
 import { SafetyLedger } from "@/components/SafetyLedger";
 import { AgentSection } from "@/components/AgentSection";
+import { ProjectAboutModal } from "@/components/ProjectAboutModal";
 import { I18N } from "@/lib/i18n";
 import {
   buildLocalVerifiedBawPreview,
@@ -20,6 +21,7 @@ import {
 
 export function App() {
   const [lang, setLang] = useState(() => localStorage.getItem("trustlens_lang") || "zh");
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [mode, setMode] = useState("contract");
   const [dirTab, setDirTab] = useState("contracts");
   const [inputValue, setInputValue] = useState("");
@@ -567,6 +569,15 @@ export function App() {
       <Header
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === "zh" ? "en" : "zh"))}
+        onOpenAbout={() => setAboutOpen(true)}
+        t={t}
+      />
+
+      <ProjectAboutModal
+        open={aboutOpen}
+        onOpenChange={setAboutOpen}
+        config={config}
+        lang={lang}
         t={t}
       />
 

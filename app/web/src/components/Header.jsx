@@ -1,6 +1,6 @@
 import { Globe } from "lucide-react";
 
-export function Header({ lang, onToggleLang, t }) {
+export function Header({ lang, onToggleLang, onOpenAbout, t }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
@@ -32,8 +32,15 @@ export function Header({ lang, onToggleLang, t }) {
           </a>
           <button
             type="button"
+            onClick={onOpenAbout}
+            className="btn-tactile rounded-lg px-2.5 py-1.5 text-sm font-semibold text-slate-950 hover:bg-slate-100 cursor-pointer"
+          >
+            {t("nav_about")}
+          </button>
+          <button
+            type="button"
             onClick={onToggleLang}
-            className="btn-tactile ml-1 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 cursor-pointer"
+            className="btn-tactile ml-0.5 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 cursor-pointer"
           >
             <Globe className="h-3.5 w-3.5 text-slate-400" />
             <span>{lang === "zh" ? "EN" : "中文"}</span>
