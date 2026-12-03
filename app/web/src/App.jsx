@@ -205,7 +205,7 @@ export function App() {
     [lang, mode, resetFormForTargetSwitch],
   );
 
-  // Initial load: fetch global data + inspect URL ?contract= or TrustLensRegistry (which has factor.ai's live review!)
+  // Initial load: fetch global data + inspect URL ?contract= or default TrustLensRegistry
   useEffect(() => {
     let active = true;
     (async () => {

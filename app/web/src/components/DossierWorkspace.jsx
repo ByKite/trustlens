@@ -408,15 +408,14 @@ export function DossierWorkspace({
                 ) : (
                   <div className="divide-y divide-slate-100">
                     {comm.reviews.map((r, i) => {
-                      const handleLabel = r.handleUndecodable ? r.handle : `${r.handle}.ai`;
                       const vText = lang === "zh" ? r.verdictMeta.zh : r.verdictMeta.en;
                       const rText = lang === "zh" ? r.reasonMeta.zh : r.reasonMeta.en;
                       return (
-                        <div key={`${handleLabel}-${i}`} className="py-3 first:pt-0 last:pb-0">
+                        <div key={`review-${r.updatedAt}-${i}`} className="py-3 first:pt-0 last:pb-0">
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono-tabular text-sm font-semibold text-slate-950">
-                                {handleLabel}
+                              <span className="text-sm font-medium text-slate-900">
+                                {t("anon_reviewer")}
                               </span>
                               <Badge variant={riskLevelToVariant(r.verdict)}>{vText}</Badge>
                             </div>

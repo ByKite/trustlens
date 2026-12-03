@@ -344,23 +344,25 @@ test("scanSkillMarkdown catches English & Chinese red lines, detects curl|sh lin
   assert.ok(elapsedMs < 100, `Expected linear-time scan (<100ms), got ${elapsedMs.toFixed(1)}ms`);
 });
 
-test("parseOnChainReviews isolates invalid UTF-8 bytes in ethers v6 Result without losing valid reviews", () => {
+test("parseOnChainReviews anonymizes handles and isolates invalid UTF-8 bytes without losing valid reviews", () => {
   const iface = new ethers.Interface(REGISTRY_ABI);
   const abiCoder = ethers.AbiCoder.defaultAbiCoder();
   const raw = abiCoder.encode(
     ["tuple(uint8,uint8,uint64,bytes,bytes)[]", "uint256"],
     [[
-      [1, 1, 1700000000, ethers.toUtf8Bytes("factor"), "0xfffe"],
+      [1, 1, 1700000000, "0xfffe", "0xfffe"],
       [3, 4, 1700000001, ethers.toUtf8Bytes("bob"), ethers.toUtf8Bytes("Honeypot tax")],
     ], 2],
   );
   const decoded = iface.decodeFunctionResult("getTargetReviews", raw);
   const parsed = parseOnChainReviews(decoded[0]);
   assert.equal(parsed.length, 2);
-  assert.equal(parsed[0].handle, "factor");
+  assert.equal(parsed[0].anonymous, true);
+  assert.equal("handle" in parsed[0], false);
   assert.equal(parsed[0].noteUndecodable, true);
   assert.equal(parsed[0].note, "");
-  assert.equal(parsed[1].handle, "bob");
+  assert.equal(parsed[1].anonymous, true);
+  assert.equal("handle" in parsed[1], false);
   assert.equal(parsed[1].noteUndecodable, false);
   assert.equal(parsed[1].note, "Honeypot tax");
 });

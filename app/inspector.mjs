@@ -89,16 +89,14 @@ export function parseOnChainReviews(records) {
       const verdict = Number(r.verdict);
       const reasonCode = Number(r.reasonCode);
       const updatedAt = Number(r.updatedAt);
-      const handleRes = safeReadResultString(r, "handle");
       const noteRes = safeReadResultString(r, "note");
       out.push({
+        anonymous: true,
         verdict,
         verdictMeta: VERDICT_LABELS[verdict] || VERDICT_LABELS[0],
         reasonCode,
         reasonMeta: REASON_LABELS[reasonCode] || REASON_LABELS[0],
         updatedAt,
-        handle: handleRes.ok ? handleRes.value : "(undecodable)",
-        handleUndecodable: !handleRes.ok,
         note: noteRes.ok ? noteRes.value : "",
         noteUndecodable: !noteRes.ok,
       });

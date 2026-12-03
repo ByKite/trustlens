@@ -241,12 +241,6 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, report);
     }
 
-    if (pathname.startsWith("/api/sentinel/")) {
-      const handle = safeDecodePathParam(pathname.slice("/api/sentinel/".length));
-      const profile = await service.getSentinelProfile(handle);
-      return sendJson(res, 200, profile);
-    }
-
     if (pathname === "/api/calldata/contract" && req.method === "POST") {
       if (!WRITE_ENDPOINTS_ENABLED) {
         return sendJson(res, 503, { error: "Registry contract is not configured to the verified BSC mainnet deployment" });
