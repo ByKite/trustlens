@@ -47,7 +47,7 @@ trustlens/
 │   ├── inspector.mjs       # Bytecode, ABI, pinned-IP Skill scanner & RPC reader
 │   ├── curated.json        # Seeded BSC ecosystem contracts and Skills
 │   ├── abi/TrustLensRegistry.json
-│   ├── public/             # Web UI (ZH / EN) with local Keccak-256 & ABI codec
+│   ├── web/                # React 19 + Vite + Tailwind v4 frontend (ZH / EN) with local Keccak-256 & ABI codec
 │   └── test/inspector.test.mjs
 ├── skill/
 │   └── SKILL.md            # Binance Agentic Wallet / OpenClaw Skill
@@ -71,11 +71,12 @@ cd contracts
 forge test --match-contract TrustLensMainnetForkTest --fork-url https://bsc-rpc.publicnode.com -vv
 ```
 
-Backend scanner unit tests and local server:
+Backend scanner unit tests, web build, and local server:
 
 ```bash
 cd app
 npm install
+npm run build:web
 npm test
 PORT=4310 node server.mjs
 ```

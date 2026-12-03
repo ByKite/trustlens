@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:web": "npm --prefix web ci && npm --prefix web run build",
     "start": "node server.mjs",
     "test": "node --test test/inspector.test.mjs"
   },

@@ -100,6 +100,9 @@ const MIME = {
   ".txt": "text/plain; charset=utf-8",
   ".png": "image/png",
   ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".webp": "image/webp",
 };
 
 function sendJson(res, status, payload) {

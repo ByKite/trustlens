@@ -392,36 +392,17 @@ test("ABI calldata encoders and buildBawCommands validate 'from' strictly agains
   assert.equal(exec.args.from, "0xaE14eC3c34a848477a6C6FE55dC2237526DA616C");
 });
 
-function loadFrontendCryptoAndDecoder() {
-  const src = fs.readFileSync(path.join(__dirname, "..", "public", "app.js"), "utf8");
-  const headMatch = src.match(/const PINNED_MAINNET_REGISTRY[\s\S]*?return hex;\n\}/);
-  const decoderDecl = src.match(/const STRICT_UTF8_DECODER\s*=\s*[^;]+;/);
-  const precheckMatch = src.match(/function precheckSkillUrlClient[\s\S]*?\n\}/);
-  const decMatch = src.match(/function hexToBytes[\s\S]*?function buildLocalVerifiedBawPreview[\s\S]*?\n\}/);
-  assert.ok(headMatch, "Could not locate keccak256Utf8 block in public/app.js");
-  assert.ok(decoderDecl, "Could not locate STRICT_UTF8_DECODER in public/app.js");
-  assert.ok(precheckMatch, "Could not locate precheckSkillUrlClient in public/app.js");
-  assert.ok(decMatch, "Could not locate calldata decoder block in public/app.js");
-
-  const ctx = {
-    TextDecoder,
-    URL,
-    UTF8_ENCODER: new TextEncoder(),
-    state: {
-      lang: "en",
-      config: { registryContract: "0x562da67F4aD49986F2e61Fa8758FCCC9323B34fA", writesEnabled: true },
-    },
-  };
-  vm.createContext(ctx);
-  vm.runInContext(
-    `${headMatch[0]}\n${decoderDecl[0]}\n${precheckMatch[0]}\n${decMatch[0]}\nthis.__exports = { state, PINNED_MAINNET_REGISTRY, FIXED_BAW_EXECUTE_TEMPLATE, keccak256Utf8, precheckSkillUrlClient, encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, buildLocalVerifiedBawPreview };`,
-    ctx,
-  );
-  return ctx.__exports;
-}
+import {
+  FIXED_BAW_EXECUTE_TEMPLATE,
+  PINNED_MAINNET_REGISTRY,
+  buildLocalVerifiedBawPreview,
+  decodeAndVerifyReviewCalldata,
+  encodeReviewCalldataLocally,
+  keccak256Utf8,
+  precheckSkillUrlClient,
+} from "../web/src/lib/calldata.js";
 
 test("Browser pure-JS keccak256Utf8 matches ethers.keccak256 across rate boundaries and UTF-8", () => {
-  const { keccak256Utf8 } = loadFrontendCryptoAndDecoder();
   const vectors = [
     "",
     "a",
@@ -443,14 +424,8 @@ test("Browser pure-JS keccak256Utf8 matches ethers.keccak256 across rate boundar
 });
 
 test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, precheckSkillUrlClient, & buildLocalVerifiedBawPreview", () => {
-  const {
-    state: feState,
-    PINNED_MAINNET_REGISTRY,
-    precheckSkillUrlClient,
-    encodeReviewCalldataLocally,
-    decodeAndVerifyReviewCalldata,
-    buildLocalVerifiedBawPreview,
-  } = loadFrontendCryptoAndDecoder();
+  const activeConfig = { registryContract: PINNED_MAINNET_REGISTRY, writesEnabled: true };
+  assert.ok(FIXED_BAW_EXECUTE_TEMPLATE.includes("--requestId"));
 
   // Client URL canonicalization strips empty trailing '?' identically to backend
   assert.equal(
@@ -473,6 +448,7 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
   const snapContract = decodeAndVerifyReviewCalldata(
     { kind: "contract", targetRef: targetAddr, verdict: 1, reasonCode: 1, note: "Audited" },
     { to: PINNED_MAINNET_REGISTRY, value: "0", calldata: contractCd },
+    activeConfig,
   );
   assert.equal(snapContract.to, PINNED_MAINNET_REGISTRY);
   assert.equal(snapContract.calldata, contractCd);
@@ -482,6 +458,7 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
     () => decodeAndVerifyReviewCalldata(
       { kind: "contract", targetRef: targetAddr, verdict: 1, reasonCode: 1, note: "Audited" },
       { to: "0x000000000000000000000000000000000000dEaD", value: "0", calldata: contractCd },
+      activeConfig,
     ),
     /pinned BSC mainnet/,
   );
@@ -491,6 +468,7 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
     () => decodeAndVerifyReviewCalldata(
       { kind: "contract", targetRef: targetAddr, verdict: 1, reasonCode: 1, note: "Audited" },
       { to: PINNED_MAINNET_REGISTRY, value: "1000", calldata: contractCd },
+      activeConfig,
     ),
     /value must be 0/,
   );
@@ -502,6 +480,7 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
   const snapSkill = decodeAndVerifyReviewCalldata(
     { kind: "skill", targetRef: skillUrl, verdict: 2, reasonCode: 3, note: "Check permissions" },
     { to: PINNED_MAINNET_REGISTRY, value: "0", calldata: skillCd },
+    activeConfig,
   );
   assert.equal(snapSkill.skillHash, realHash.toLowerCase());
 
@@ -512,6 +491,7 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
     () => decodeAndVerifyReviewCalldata(
       { kind: "skill", targetRef: skillUrl, verdict: 2, reasonCode: 3, note: "Check permissions" },
       { to: PINNED_MAINNET_REGISTRY, value: "0", calldata: tamperedSkillCd },
+      activeConfig,
     ),
     /local Keccak-256/,
   );
@@ -522,6 +502,7 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
     () => decodeAndVerifyReviewCalldata(
       { kind: "contract", targetRef: targetAddr, verdict: 1, reasonCode: 1, note: "Audited" },
       { to: PINNED_MAINNET_REGISTRY, value: "0", calldata: bomNoteCd },
+      activeConfig,
     ),
     /do not match form input/,
   );
@@ -533,15 +514,15 @@ test("Browser encodeReviewCalldataLocally, decodeAndVerifyReviewCalldata, preche
   assert.ok(preview.includes("--value 0"));
 
   // Backend writesEnabled=false must block browser tx preparation even with pinned registry
-  feState.config.writesEnabled = false;
+  const disabledConfig = { registryContract: PINNED_MAINNET_REGISTRY, writesEnabled: false };
   assert.throws(
     () => decodeAndVerifyReviewCalldata(
       { kind: "contract", targetRef: targetAddr, verdict: 1, reasonCode: 1, note: "Audited" },
       { to: PINNED_MAINNET_REGISTRY, value: "0", calldata: contractCd },
+      disabledConfig,
     ),
     /writes are currently disabled/,
   );
-  feState.config.writesEnabled = true;
 });
 
 test("ClientInputError distinguishes 400 validation errors from upstream RPC errors", async () => {
