@@ -39,6 +39,7 @@ export function App() {
   const [note, setNote] = useState("");
   const [fromAddr, setFromAddr] = useState("");
   const [execTab, setExecTab] = useState("baw");
+  const [hasInjectedWallet, setHasInjectedWallet] = useState(false);
 
   // Browser wallet submission state
   const [walletStatus, setWalletStatus] = useState(null);
@@ -51,6 +52,9 @@ export function App() {
   const verifiedTargetRef = useRef(null);
   const submittingWalletRef = useRef(false);
   const walletEventsWiredRef = useRef(false);
+  const reasonTouchedRef = useRef(false);
+  const tabTouchedRef = useRef(false);
+  const binanceProviderRef = useRef(null);
 
   const t = useCallback(
     (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key,
@@ -61,6 +65,31 @@ export function App() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     localStorage.setItem("trustlens_lang", lang);
   }, [lang]);
+
+  // Discover Binance Wallet (EIP-6963 / binancew3w) or injected browser wallet; auto-default to 1-click wallet only when detected
+  useEffect(() => {
+    const checkInjected = () => {
+      const p = binanceProviderRef.current || window.binancew3w?.ethereum || window.ethereum;
+      if (p) {
+        setHasInjectedWallet(true);
+        if (!tabTouchedRef.current) setExecTab("wallet");
+      }
+    };
+    const onAnnounce = (ev) => {
+      const detail = ev?.detail;
+      if (!detail?.provider) return;
+      const rdns = String(detail.info?.rdns || "").toLowerCase();
+      const name = String(detail.info?.name || "").toLowerCase();
+      if (rdns.includes("binance") || name.includes("binance")) {
+        binanceProviderRef.current = detail.provider;
+      }
+      checkInjected();
+    };
+    window.addEventListener("eip6963:announceProvider", onAnnounce);
+    window.dispatchEvent(new Event("eip6963:requestProvider"));
+    checkInjected();
+    return () => window.removeEventListener("eip6963:announceProvider", onAnnounce);
+  }, []);
 
   const loadGlobalData = useCallback(async () => {
     const [cfgRes, statsRes, dirRes] = await Promise.all([
@@ -75,6 +104,7 @@ export function App() {
 
   const resetFormForTargetSwitch = useCallback(() => {
     formVersionRef.current += 1;
+    reasonTouchedRef.current = false;
     setSelectedVerdict(null);
     setNote("");
     setWalletStatus(null);
@@ -231,10 +261,20 @@ export function App() {
   const handleSelectVerdict = (v) => {
     formVersionRef.current += 1;
     setSelectedVerdict(v);
+    if (!reasonTouchedRef.current) {
+      const isSkill = verifiedTargetRef.current?.kind === "skill";
+      const autoReason = isSkill ? (v === 1 ? 0 : 5) : v === 1 ? 1 : v === 2 ? 2 : 3;
+      setReasonCode(autoReason);
+    }
   };
   const handleReasonChange = (r) => {
     formVersionRef.current += 1;
+    reasonTouchedRef.current = true;
     setReasonCode(r);
+  };
+  const handleExecTabChange = (nextTab) => {
+    tabTouchedRef.current = true;
+    setExecTab(nextTab);
   };
   const handleNoteChange = (val) => {
     formVersionRef.current += 1;
@@ -312,11 +352,15 @@ export function App() {
         lang === "zh"
           ? { 1: "安全", 2: "谨慎", 3: "高危避坑" }[snapshot.verdict]
           : { 1: "Safe", 2: "Caution", 3: "Danger" }[snapshot.verdict];
-      const skillUrl = config?.skillUrl || `${window.location.origin}/SKILL.md`;
+      const noteJson = JSON.stringify(snapshot.note || "");
       const agentPromptCmd =
-        lang === "zh"
-          ? `读取 ${skillUrl}，帮我体检 ${snapshot.targetRef} 并用我的 .ai 身份预览提交「${vLabel}」评审（理由码 ${snapshot.reasonCode}${snapshot.note ? `，备注：${snapshot.note}` : ""}），请先运行 baw wallet address --json 获取 BSC(56) 地址并本地核对 calldata，预览给我确认后再执行。`
-          : `Read ${skillUrl}, inspect ${snapshot.targetRef}, and preview submitting my .ai verdict "${vLabel}" (reason ${snapshot.reasonCode}${snapshot.note ? `, note: "${snapshot.note}"` : ""}). Read my BSC (56) address via baw wallet address --json, verify calldata locally, and show me the preview before executing.`;
+        snapshot.kind === "contract"
+          ? lang === "zh"
+            ? `请用我已绑定的 BSC Agentic Wallet（.ai）调用 TrustLens 合约 ${snapshot.to}（BSC 主网 chainId=56，转账 0 BNB，无授权）：\n方法：reviewContract(address,uint8,uint8,string)\n参数：目标 ${snapshot.targetRef}，结论 ${snapshot.verdict}（${vLabel}），理由码 ${snapshot.reasonCode}，备注 ${noteJson}\ncalldata：${snapshot.calldata}\n请先做交易模拟与安全预览给我确认，确认后再提交上链。`
+            : `Use my connected BSC Agentic Wallet (.ai) to call TrustLens contract ${snapshot.to} on BSC Mainnet (chainId=56, value=0 BNB, zero approvals):\nMethod: reviewContract(address,uint8,uint8,string)\nArgs: target=${snapshot.targetRef}, verdict=${snapshot.verdict} (${vLabel}), reasonCode=${snapshot.reasonCode}, note=${noteJson}\nCalldata: ${snapshot.calldata}\nSimulate and show me the transaction preview first, and wait for my confirmation before executing.`
+          : lang === "zh"
+            ? `请用我已绑定的 BSC Agentic Wallet（.ai）调用 TrustLens 合约 ${snapshot.to}（BSC 主网 chainId=56，转账 0 BNB，无授权）：\n方法：reviewSkill(bytes32,string,uint8,uint8,string)\n参数：skillHash ${snapshot.skillHash}，skillUri ${JSON.stringify(snapshot.targetRef)}，结论 ${snapshot.verdict}（${vLabel}），理由码 ${snapshot.reasonCode}，备注 ${noteJson}\ncalldata：${snapshot.calldata}\n请先做交易模拟与安全预览给我确认，确认后再提交上链。`
+            : `Use my connected BSC Agentic Wallet (.ai) to call TrustLens contract ${snapshot.to} on BSC Mainnet (chainId=56, value=0 BNB, zero approvals):\nMethod: reviewSkill(bytes32,string,uint8,uint8,string)\nArgs: skillHash=${snapshot.skillHash}, skillUri=${JSON.stringify(snapshot.targetRef)}, verdict=${snapshot.verdict} (${vLabel}), reasonCode=${snapshot.reasonCode}, note=${noteJson}\nCalldata: ${snapshot.calldata}\nSimulate and show me the transaction preview first, and wait for my confirmation before executing.`;
       return { snapshot, error: null, previewCmd, agentPromptCmd };
     } catch (err) {
       const msg = String(err?.message || err);
@@ -338,20 +382,21 @@ export function App() {
       return;
     }
 
-    if (!window.ethereum) {
+    const provider = binanceProviderRef.current || window.binancew3w?.ethereum || window.ethereum;
+    if (!provider) {
       setWalletStatus({
         type: "err",
         message:
           lang === "zh"
-            ? "未检测到浏览器钱包。Binance Agentic Wallet 请切换到左侧「AI Agent / CLI」标签页提交。"
-            : "No browser wallet detected. For Binance Agentic Wallet, use the AI Agent / CLI tab on the left.",
+            ? "未检测到浏览器钱包。直接点「钱包 Agent 对话」复制指令发给币安钱包 Agent 即可，无需重新登录。"
+            : "No browser wallet detected. Switch to Wallet Agent to copy the prompt for your connected Binance wallet Agent.",
       });
       return;
     }
 
-    if (!walletEventsWiredRef.current && typeof window.ethereum.on === "function") {
+    if (!walletEventsWiredRef.current && typeof provider.on === "function") {
       walletEventsWiredRef.current = true;
-      window.ethereum.on("chainChanged", (newChainId) => {
+      provider.on("chainChanged", (newChainId) => {
         if (String(newChainId || "").toLowerCase() !== "0x38") {
           formVersionRef.current += 1;
           setWalletStatus({
@@ -383,18 +428,18 @@ export function App() {
         type: "",
         message: lang === "zh" ? "正在连接钱包并核验 BSC 主网…" : "Connecting wallet and checking BSC Mainnet…",
       });
-      const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+      const accounts = await provider.request({ method: "eth_requestAccounts" });
       assertStillCurrent();
       const account = accounts[0];
 
-      let chainId = await window.ethereum.request({ method: "eth_chainId" });
+      let chainId = await provider.request({ method: "eth_chainId" });
       assertStillCurrent();
       if (chainId.toLowerCase() !== "0x38") {
-        await window.ethereum.request({
+        await provider.request({
           method: "wallet_switchEthereumChain",
           params: [{ chainId: "0x38" }],
         });
-        chainId = await window.ethereum.request({ method: "eth_chainId" });
+        chainId = await provider.request({ method: "eth_chainId" });
         if (chainId.toLowerCase() !== "0x38") {
           throw new Error(lang === "zh" ? "钱包未切换到 BSC 主网（0x38）" : "Wallet is not on BSC Mainnet (0x38)");
         }
@@ -402,7 +447,7 @@ export function App() {
       }
 
       const balData = "0x70a08231" + account.slice(2).toLowerCase().padStart(64, "0");
-      const balHex = await window.ethereum.request({
+      const balHex = await provider.request({
         method: "eth_call",
         params: [{ to: config.agentIdContract, data: balData }, "latest"],
       });
@@ -418,7 +463,7 @@ export function App() {
         return;
       }
 
-      const finalChain = await window.ethereum.request({ method: "eth_chainId" });
+      const finalChain = await provider.request({ method: "eth_chainId" });
       if (finalChain.toLowerCase() !== "0x38") {
         throw new Error(lang === "zh" ? "提交前网络已离开 BSC 主网，已中止交易" : "Network left BSC before send");
       }
@@ -431,7 +476,7 @@ export function App() {
             ? `请在钱包中确认：合约 ${shortAddr(snapshot.to)}，转账 0 BNB…`
             : `Confirm in wallet: registry ${shortAddr(snapshot.to)}, value 0 BNB…`,
       });
-      const txHash = await window.ethereum.request({
+      const txHash = await provider.request({
         method: "eth_sendTransaction",
         params: [{ from: account, to: snapshot.to, value: "0x0", data: snapshot.calldata }],
       });
@@ -447,7 +492,7 @@ export function App() {
       for (let i = 0; i < 20; i++) {
         await new Promise((r) => setTimeout(r, 2500));
         try {
-          receipt = await window.ethereum.request({
+          receipt = await provider.request({
             method: "eth_getTransactionReceipt",
             params: [txHash],
           });
@@ -556,7 +601,8 @@ export function App() {
           fromAddr={fromAddr}
           onFromAddrChange={handleFromAddrChange}
           execTab={execTab}
-          onExecTabChange={setExecTab}
+          onExecTabChange={handleExecTabChange}
+          hasInjectedWallet={hasInjectedWallet}
           encodedSnapshot={txDerived.snapshot}
           txStatusError={txDerived.error}
           previewCmd={txDerived.previewCmd}

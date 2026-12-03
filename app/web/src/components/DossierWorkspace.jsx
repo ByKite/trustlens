@@ -11,9 +11,10 @@ import {
   HelpCircle,
   Info,
   Loader2,
+  MessageSquareText,
   ShieldAlert,
   ShieldCheck,
-  Terminal,
+  SlidersHorizontal,
   Wallet,
   X,
 } from "lucide-react";
@@ -105,6 +106,7 @@ export function DossierWorkspace({
   onFromAddrChange,
   execTab,
   onExecTabChange,
+  hasInjectedWallet,
   encodedSnapshot,
   txStatusError,
   previewCmd,
@@ -114,8 +116,10 @@ export function DossierWorkspace({
   onSubmitBrowserWallet,
 }) {
   const reduceMotion = useReducedMotion();
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [cliOpen, setCliOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
 
   if (!report && !isInspecting && !inspectError) return null;
 
@@ -231,6 +235,18 @@ export function DossierWorkspace({
       await navigator.clipboard.writeText(val);
       toast.success(t("btn_copied"));
     } catch {}
+  };
+
+  const handleCopyAgentPrompt = async () => {
+    if (!agentPromptCmd || agentPromptCmd === "—") return;
+    try {
+      await navigator.clipboard.writeText(agentPromptCmd);
+      setCopiedPrompt(true);
+      toast.success(t("toast_agent_copied"));
+      setTimeout(() => setCopiedPrompt(false), 2200);
+    } catch {
+      toast.error("Copy failed");
+    }
   };
 
   return (
@@ -533,67 +549,82 @@ export function DossierWorkspace({
               initial={reduceMotion ? false : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className="mt-4 space-y-3.5 border-t border-slate-100 pt-4"
+              className="mt-4 space-y-3 border-t border-slate-100 pt-4"
             >
-              {/* Reason Select */}
-              <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-600">{t("field_reason")}</label>
-                <ReasonSelect
-                  value={reasonCode}
-                  onChange={onReasonChange}
-                  reasons={config?.reasons || []}
-                  lang={lang}
-                />
-              </div>
-
-              {/* Compact Optional Note */}
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <label htmlFor="note-input" className="text-xs font-medium text-slate-600">
-                    {t("field_note")}
-                  </label>
-                  <span
-                    className={cn(
-                      "font-mono-tabular text-[11px]",
-                      noteBytes > 280 ? "font-semibold text-rose-600" : "text-slate-400",
-                    )}
-                  >
-                    {noteBytes}/280
-                  </span>
-                </div>
-                <input
-                  id="note-input"
-                  type="text"
-                  value={note}
-                  onChange={(e) => onNoteChange(e.target.value)}
-                  placeholder={t("note_placeholder")}
-                  className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
-                />
-              </div>
-
-              {/* Verification Status */}
+              {/* Verification Status / Error */}
               {txStatusError ? (
                 <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
                   {txStatusError}
                 </div>
               ) : encodedSnapshot ? (
-                <div className="flex items-center gap-1.5 rounded-lg bg-emerald-50/70 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800">
-                  <Check className="h-3.5 w-3.5 shrink-0" />
-                  <span>
-                    {lang === "zh"
-                      ? "本地已校验 · 0 BNB 转账 · 零授权"
-                      : "Locally verified · 0 BNB · 0 approvals"}
+                <div className="flex items-center justify-between gap-2 rounded-lg bg-emerald-50/70 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800">
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                    <Check className="h-3.5 w-3.5 shrink-0" />
+                    <span>{lang === "zh" ? "已校验 · 0 BNB · 零授权" : "Verified · 0 BNB"}</span>
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => setDetailsOpen((v) => !v)}
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium text-emerald-700 hover:text-emerald-950 cursor-pointer"
+                  >
+                    <SlidersHorizontal className="h-3 w-3" />
+                    <span>{detailsOpen ? t("hide_details") : t("add_details")}</span>
+                  </button>
                 </div>
               ) : null}
 
-              {/* Submit Method Tabs */}
+              {/* Collapsible Optional Reason & Note (zero friction by default!) */}
+              {detailsOpen && (
+                <div className="space-y-2.5 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3">
+                  <div className="space-y-1">
+                    <label className="block text-xs font-medium text-slate-600">{t("field_reason")}</label>
+                    <ReasonSelect
+                      value={reasonCode}
+                      onChange={onReasonChange}
+                      reasons={config?.reasons || []}
+                      lang={lang}
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between">
+                      <label htmlFor="note-input" className="text-xs font-medium text-slate-600">
+                        {t("field_note")}
+                      </label>
+                      <span
+                        className={cn(
+                          "font-mono-tabular text-[11px]",
+                          noteBytes > 280 ? "font-semibold text-rose-600" : "text-slate-400",
+                        )}
+                      >
+                        {noteBytes}/280
+                      </span>
+                    </div>
+                    <input
+                      id="note-input"
+                      type="text"
+                      value={note}
+                      onChange={(e) => onNoteChange(e.target.value)}
+                      placeholder={t("note_placeholder")}
+                      className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Submit Method Tabs (Wallet Agent first unless browser wallet auto-detected) */}
               <Tabs.Root value={execTab} onValueChange={onExecTabChange}>
                 <Tabs.List className="grid grid-cols-2 rounded-lg bg-slate-100 p-0.5">
-                  {[
-                    { id: "baw", label: t("exec_baw"), icon: Terminal },
-                    { id: "wallet", label: t("exec_wallet"), icon: Wallet },
-                  ].map((tab) => {
+                  {(hasInjectedWallet
+                    ? [
+                        { id: "wallet", label: t("exec_wallet"), icon: Wallet },
+                        { id: "baw", label: t("exec_baw"), icon: MessageSquareText },
+                      ]
+                    : [
+                        { id: "baw", label: t("exec_baw"), icon: MessageSquareText },
+                        { id: "wallet", label: t("exec_wallet"), icon: Wallet },
+                      ]
+                  ).map((tab) => {
                     const Icon = tab.icon;
                     const active = execTab === tab.id;
                     return (
@@ -614,57 +645,66 @@ export function DossierWorkspace({
                   })}
                 </Tabs.List>
 
-                <Tabs.Content value="baw" className="mt-3 space-y-3 focus:outline-none">
+                <Tabs.Content value="baw" className="mt-3 space-y-2.5 focus:outline-none">
+                  <button
+                    type="button"
+                    disabled={!encodedSnapshot}
+                    onClick={handleCopyAgentPrompt}
+                    className="btn-tactile flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                  >
+                    {copiedPrompt ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>{copiedPrompt ? t("btn_copied_agent") : t("btn_copy_wallet_agent")}</span>
+                  </button>
+
+                  <p className="text-[11px] leading-relaxed text-slate-500">{t("agent_tab_hint")}</p>
+
                   {encodedSnapshot && (
-                    <>
-                      <CodeBlock
-                        label={t("cmd_agent_label")}
-                        value={agentPromptCmd}
-                        copyLabel={t("btn_copy")}
-                        copiedLabel={t("btn_copied")}
-                      />
+                    <div className="border-t border-slate-100 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setCliOpen((v) => !v)}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={cn(
+                            "h-3.5 w-3.5 transition-transform duration-150",
+                            cliOpen && "rotate-180",
+                          )}
+                        />
+                        <span>{t("cmd_cli_toggle")}</span>
+                      </button>
 
-                      <div className="border-t border-slate-100 pt-2.5">
-                        <button
-                          type="button"
-                          onClick={() => setCliOpen((v) => !v)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
-                        >
-                          <ChevronDown
-                            className={cn(
-                              "h-3.5 w-3.5 transition-transform duration-150",
-                              cliOpen && "rotate-180",
-                            )}
+                      {cliOpen && (
+                        <div className="mt-2.5 space-y-2.5">
+                          <CodeBlock
+                            label={t("cmd_agent_label")}
+                            value={agentPromptCmd}
+                            copyLabel={t("btn_copy")}
+                            copiedLabel={t("btn_copied")}
                           />
-                          <span>{t("cmd_cli_toggle")}</span>
-                        </button>
-
-                        {cliOpen && (
-                          <div className="mt-2.5 space-y-2.5">
-                            <input
-                              type="text"
-                              value={fromAddr}
-                              onChange={(e) => onFromAddrChange(e.target.value)}
-                              placeholder={t("field_from_addr")}
-                              spellCheck={false}
-                              className="h-8 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 font-mono-tabular text-[11px] text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none"
-                            />
-                            <CodeBlock
-                              label={t("cmd_preview_label")}
-                              value={previewCmd}
-                              copyLabel={t("btn_copy")}
-                              copiedLabel={t("btn_copied")}
-                            />
-                            <CodeBlock
-                              label={t("cmd_execute_label")}
-                              value={FIXED_BAW_EXECUTE_TEMPLATE}
-                              copyLabel={t("btn_copy")}
-                              copiedLabel={t("btn_copied")}
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </>
+                          <input
+                            type="text"
+                            value={fromAddr}
+                            onChange={(e) => onFromAddrChange(e.target.value)}
+                            placeholder={t("field_from_addr")}
+                            spellCheck={false}
+                            className="h-8 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 font-mono-tabular text-[11px] text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none"
+                          />
+                          <CodeBlock
+                            label={t("cmd_preview_label")}
+                            value={previewCmd}
+                            copyLabel={t("btn_copy")}
+                            copiedLabel={t("btn_copied")}
+                          />
+                          <CodeBlock
+                            label={t("cmd_execute_label")}
+                            value={FIXED_BAW_EXECUTE_TEMPLATE}
+                            copyLabel={t("btn_copy")}
+                            copiedLabel={t("btn_copied")}
+                          />
+                        </div>
+                      )}
+                    </div>
                   )}
                 </Tabs.Content>
 
