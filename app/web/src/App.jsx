@@ -38,7 +38,7 @@ export function App() {
   const [reasonCode, setReasonCode] = useState(1);
   const [note, setNote] = useState("");
   const [fromAddr, setFromAddr] = useState("");
-  const [execTab, setExecTab] = useState("baw");
+  const [execTab, setExecTab] = useState("wallet");
 
   // Browser wallet submission state
   const [walletStatus, setWalletStatus] = useState(null);
@@ -509,14 +509,6 @@ export function App() {
       .map((s) => ({ label: s.name, val: s.url }));
   }, [mode, directory]);
 
-  const handleHeroInspect = (val, forcedMode = null) => {
-    runInspection(val, forcedMode);
-    requestAnimationFrame(() => {
-      const bench = document.getElementById("bench");
-      if (bench) bench.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
-
   const handleSelectLedgerTarget = (kind, val) => {
     runInspection(val, kind);
     const bench = document.getElementById("bench");
@@ -531,7 +523,6 @@ export function App() {
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === "zh" ? "en" : "zh"))}
         t={t}
-        bscscanUrl={config?.bscscanContractUrl}
       />
 
       <main>
@@ -540,12 +531,10 @@ export function App() {
           onModeChange={handleModeChange}
           inputValue={inputValue}
           onInputChange={handleInputChange}
-          onSubmit={(val) => handleHeroInspect(val)}
+          onSubmit={(val) => runInspection(val)}
           isInspecting={isInspecting}
           quickPicks={quickPicks}
-          onSelectQuickPick={(val) => handleHeroInspect(val, mode)}
-          stats={stats}
-          directoryCounts={(directory.contracts?.length || 0) + (directory.skills?.length || 0)}
+          onSelectQuickPick={(val) => runInspection(val, mode)}
           t={t}
         />
 
@@ -589,16 +578,16 @@ export function App() {
         <AgentSection liveUrl={config?.liveUrl} lang={lang} t={t} />
       </main>
 
-      <footer className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-slate-200/80 pb-6 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2.5">
-              <img src="/brand-mark.png" alt="TrustLens" width={22} height={22} className="h-5.5 w-5.5 rounded-md" />
-              <span className="text-sm font-semibold text-slate-950">TrustLens</span>
+      <footer className="border-t border-slate-200/80 bg-white">
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <img src="/brand-mark.png" alt="TrustLens" width={18} height={18} className="h-4.5 w-4.5 rounded" />
+              <span className="font-semibold text-slate-900">TrustLens</span>
               <span className="text-slate-300">·</span>
-              <span className="text-xs text-slate-500">{t("footer_ownerless")}</span>
+              <span>{t("footer_ownerless")}</span>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
               {config?.bscscanContractUrl && (
                 <a
                   href={config.bscscanContractUrl}
@@ -624,7 +613,7 @@ export function App() {
               </a>
             </div>
           </div>
-          <p className="mt-4 text-xs leading-relaxed text-slate-400">{t("footer_disclaimer")}</p>
+          <p className="mt-3 text-[11px] text-slate-400">{t("footer_disclaimer")}</p>
         </div>
       </footer>
     </div>
