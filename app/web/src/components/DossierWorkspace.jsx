@@ -448,13 +448,17 @@ export function DossierWorkspace({
               onClick={() => setGuideOpen((v) => !v)}
               aria-expanded={guideOpen}
               className={cn(
-                "btn-tactile inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                "btn-tactile inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer",
                 guideOpen
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-500 hover:bg-slate-100 hover:text-slate-900",
+                  ? "border-slate-950 bg-slate-950 text-white"
+                  : "border-slate-200/90 bg-slate-50/80 text-slate-950 hover:border-slate-300 hover:bg-slate-100",
               )}
             >
-              {guideOpen ? <X className="h-3.5 w-3.5" /> : <HelpCircle className="h-3.5 w-3.5" />}
+              {guideOpen ? (
+                <X className="h-3.5 w-3.5 stroke-[2.25]" />
+              ) : (
+                <HelpCircle className="h-3.5 w-3.5 stroke-[2.25]" />
+              )}
               <span>{guideOpen ? t("guide_close") : t("guide_toggle")}</span>
             </button>
           </div>
