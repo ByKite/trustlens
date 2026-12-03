@@ -38,7 +38,7 @@ export function App() {
   const [reasonCode, setReasonCode] = useState(1);
   const [note, setNote] = useState("");
   const [fromAddr, setFromAddr] = useState("");
-  const [execTab, setExecTab] = useState("wallet");
+  const [execTab, setExecTab] = useState("baw");
 
   // Browser wallet submission state
   const [walletStatus, setWalletStatus] = useState(null);
@@ -343,8 +343,8 @@ export function App() {
         type: "err",
         message:
           lang === "zh"
-            ? "未检测到浏览器 EVM 钱包插件。若使用 Binance Agentic Wallet，请切换到左侧 CLI 标签页。"
-            : "No browser EVM wallet detected. Use the Agentic Wallet (CLI) tab for baw.",
+            ? "未检测到浏览器钱包。Binance Agentic Wallet 请切换到左侧「AI Agent / CLI」标签页提交。"
+            : "No browser wallet detected. For Binance Agentic Wallet, use the AI Agent / CLI tab on the left.",
       });
       return;
     }

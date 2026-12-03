@@ -8,12 +8,14 @@ import {
   ChevronDown,
   Copy,
   ExternalLink,
+  HelpCircle,
   Info,
   Loader2,
   ShieldAlert,
   ShieldCheck,
   Terminal,
   Wallet,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge, autoLevelToVariant, riskLevelToVariant } from "@/components/ui/Badge";
@@ -113,6 +115,7 @@ export function DossierWorkspace({
 }) {
   const reduceMotion = useReducedMotion();
   const [cliOpen, setCliOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   if (!report && !isInspecting && !inspectError) return null;
 
@@ -422,10 +425,59 @@ export function DossierWorkspace({
 
         {/* RIGHT (4 cols): Minimal Progressive-Disclosure .ai Verdict Card */}
         <aside className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs lg:sticky lg:top-18 lg:col-span-4">
-          <h2 className="text-[15px] font-semibold tracking-tight text-slate-950">{t("submit_title")}</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-[15px] font-semibold tracking-tight text-slate-950">{t("submit_title")}</h2>
+            <button
+              type="button"
+              onClick={() => setGuideOpen((v) => !v)}
+              aria-expanded={guideOpen}
+              className={cn(
+                "btn-tactile inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                guideOpen
+                  ? "bg-slate-900 text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-slate-900",
+              )}
+            >
+              {guideOpen ? <X className="h-3.5 w-3.5" /> : <HelpCircle className="h-3.5 w-3.5" />}
+              <span>{guideOpen ? t("guide_close") : t("guide_toggle")}</span>
+            </button>
+          </div>
           <p className="mt-1 text-xs leading-relaxed text-slate-500">
             {rebateActive ? t("submit_intro_rebate") : t("submit_intro")}
           </p>
+
+          {guideOpen && (
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+              className="mt-3 space-y-2 rounded-xl border border-slate-200/90 bg-slate-50/80 p-3 text-xs leading-relaxed text-slate-600"
+            >
+              <ol className="space-y-2">
+                {[
+                  {
+                    title: t("guide_s1_title"),
+                    body: rebateActive ? t("guide_s1_body_rebate") : t("guide_s1_body"),
+                  },
+                  { title: t("guide_s2_title"), body: t("guide_s2_body") },
+                  { title: t("guide_s3_title"), body: t("guide_s3_body") },
+                ].map((step, idx) => (
+                  <li key={step.title} className="flex items-start gap-2">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-slate-900 font-mono-tabular text-[10px] font-semibold text-white">
+                      {idx + 1}
+                    </span>
+                    <div>
+                      <div className="font-semibold text-slate-900">{step.title}</div>
+                      <p className="mt-0.5 text-[11px] leading-snug text-slate-600">{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="border-t border-slate-200/80 pt-2 text-[11px] leading-snug text-slate-500">
+                {t("guide_wallet_note")}
+              </p>
+            </motion.div>
+          )}
 
           {/* 3 Verdict Buttons */}
           <div className="mt-4 grid grid-cols-3 gap-2">
@@ -538,8 +590,8 @@ export function DossierWorkspace({
               <Tabs.Root value={execTab} onValueChange={onExecTabChange}>
                 <Tabs.List className="grid grid-cols-2 rounded-lg bg-slate-100 p-0.5">
                   {[
-                    { id: "wallet", label: t("exec_wallet"), icon: Wallet },
                     { id: "baw", label: t("exec_baw"), icon: Terminal },
+                    { id: "wallet", label: t("exec_wallet"), icon: Wallet },
                   ].map((tab) => {
                     const Icon = tab.icon;
                     const active = execTab === tab.id;
@@ -548,7 +600,7 @@ export function DossierWorkspace({
                         key={tab.id}
                         value={tab.id}
                         className={cn(
-                          "inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                          "inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20",
                           active
                             ? "bg-white text-slate-950 shadow-xs"
                             : "text-slate-500 hover:text-slate-900",
@@ -560,46 +612,6 @@ export function DossierWorkspace({
                     );
                   })}
                 </Tabs.List>
-
-                <Tabs.Content value="wallet" className="mt-3 space-y-2.5 focus:outline-none">
-                  <button
-                    type="button"
-                    disabled={!encodedSnapshot || submittingWalletTx}
-                    onClick={onSubmitBrowserWallet}
-                    className="btn-tactile flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
-                  >
-                    {submittingWalletTx ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Wallet className="h-3.5 w-3.5" />
-                    )}
-                    <span>{submittingWalletTx ? t("btn_wallet_submitting") : t("btn_wallet_submit")}</span>
-                  </button>
-
-                  {walletStatus && (
-                    <div
-                      className={cn(
-                        "rounded-lg border px-3 py-2 text-xs leading-relaxed",
-                        walletStatus.type === "err" && "border-rose-200 bg-rose-50 text-rose-900",
-                        walletStatus.type === "ok" && "border-emerald-200 bg-emerald-50 text-emerald-900",
-                        !walletStatus.type && "border-slate-200 bg-slate-50 text-slate-700",
-                      )}
-                    >
-                      <span>{walletStatus.message}</span>
-                      {walletStatus.txHash && (
-                        <a
-                          href={`https://bscscan.com/tx/${walletStatus.txHash}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="ml-1.5 inline-flex items-center gap-0.5 font-mono-tabular font-semibold underline underline-offset-2"
-                        >
-                          {shortAddr(walletStatus.txHash)}
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </Tabs.Content>
 
                 <Tabs.Content value="baw" className="mt-3 space-y-3 focus:outline-none">
                   {encodedSnapshot && (
@@ -652,6 +664,48 @@ export function DossierWorkspace({
                         )}
                       </div>
                     </>
+                  )}
+                </Tabs.Content>
+
+                <Tabs.Content value="wallet" className="mt-3 space-y-2.5 focus:outline-none">
+                  <button
+                    type="button"
+                    disabled={!encodedSnapshot || submittingWalletTx}
+                    onClick={onSubmitBrowserWallet}
+                    className="btn-tactile flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+                  >
+                    {submittingWalletTx ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Wallet className="h-3.5 w-3.5" />
+                    )}
+                    <span>{submittingWalletTx ? t("btn_wallet_submitting") : t("btn_wallet_submit")}</span>
+                  </button>
+
+                  <p className="text-[11px] leading-relaxed text-slate-400">{t("wallet_tab_hint")}</p>
+
+                  {walletStatus && (
+                    <div
+                      className={cn(
+                        "rounded-lg border px-3 py-2 text-xs leading-relaxed",
+                        walletStatus.type === "err" && "border-rose-200 bg-rose-50 text-rose-900",
+                        walletStatus.type === "ok" && "border-emerald-200 bg-emerald-50 text-emerald-900",
+                        !walletStatus.type && "border-slate-200 bg-slate-50 text-slate-700",
+                      )}
+                    >
+                      <span>{walletStatus.message}</span>
+                      {walletStatus.txHash && (
+                        <a
+                          href={`https://bscscan.com/tx/${walletStatus.txHash}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-1.5 inline-flex items-center gap-0.5 font-mono-tabular font-semibold underline underline-offset-2"
+                        >
+                          {shortAddr(walletStatus.txHash)}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
                   )}
                 </Tabs.Content>
               </Tabs.Root>
